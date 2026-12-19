@@ -1400,7 +1400,8 @@ where
                     self.peek()
                 {
                     self.write_newlines(1)?;
-                    writeln!(self, "<!-- Don't absorb code block into list -->")?;
+                    write!(self, "<!-- Don't absorb code block into list -->")?;
+                    self.write_newlines(1)?;
                     write!(self, "<!-- Consider a fenced code block instead -->")?;
                 };
             }
