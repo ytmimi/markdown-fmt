@@ -1,4 +1,3 @@
-#![cfg(feature = "build-binary")]
 //! Integration tests for the Markdown formatter CLI.
 
 use std::fs;
