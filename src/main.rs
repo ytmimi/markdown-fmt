@@ -40,7 +40,7 @@ fn output_result(input: &Path, result: &str, stdout: bool) -> Result<(), anyhow:
 
 fn main() -> Result<(), anyhow::Error> {
     tracing_subscriber::registry()
-        .with(fmt::layer())
+        .with(fmt::layer().with_writer(std::io::stderr))
         .with(EnvFilter::from_env("MARKDOWN_FMT_LOG"))
         .init();
 
