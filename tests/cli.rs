@@ -4,6 +4,7 @@
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
+use std::time::SystemTime;
 
 fn fixture(name: &str, input: &str) -> (PathBuf, Command) {
     let path = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("{name}.md"));
@@ -52,4 +53,20 @@ fn idempotent_rejects_unstable_output_before_writing() {
         assert!(output.stdout.is_empty());
         assert_eq!(fs::read_to_string(&path).unwrap(), input);
     }
+}
+
+#[test]
+fn unchanged_input_preserves_modification_time() {
+    let (path, mut command) = fixture("unchanged", "hello\n");
+    fs::File::options()
+        .write(true)
+        .open(&path)
+        .unwrap()
+        .set_modified(SystemTime::UNIX_EPOCH)
+        .unwrap();
+    assert!(command.status().unwrap().success());
+    assert_eq!(
+        fs::metadata(path).unwrap().modified().unwrap(),
+        SystemTime::UNIX_EPOCH
+    );
 }
