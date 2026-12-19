@@ -30,7 +30,7 @@ jobs:
       run: cargo +nightly clippy --no-deps
 
     - name: Run tests
-      run: cargo +nightly test --features gen-tests
+      run: cargo +nightly test --all-features
 
   minimal_supported_rust_version:
     runs-on: ubuntu-latest
