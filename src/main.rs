@@ -58,7 +58,7 @@ fn main() -> Result<(), anyhow::Error> {
 
     if cli.stdout {
         print!("{result}");
-    } else {
+    } else if result != input {
         fs::write(&cli.input, result)?;
     }
 
