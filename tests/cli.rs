@@ -26,3 +26,30 @@ fn debug_logs_go_to_stderr() {
     assert!(!output.stderr.is_empty());
     assert_eq!(fs::read(path).unwrap(), b"#   title\n");
 }
+
+#[test]
+fn idempotent_formats_in_place_after_success() {
+    let (path, mut command) = fixture("stable", "#   title\n");
+    let output = command.arg("--idempotent").output().unwrap();
+    assert!(output.status.success());
+    assert!(output.stderr.is_empty());
+    assert_eq!(fs::read(path).unwrap(), b"# title\n");
+}
+
+#[test]
+fn idempotent_rejects_unstable_output_before_writing() {
+    // Wrapping exposes a heading whose spacing changes on the second pass.
+    let input = "hello world #   title\n";
+    let (path, mut command) = fixture("unstable", input);
+    command.args(["--idempotent", "--max-width", "11"]);
+    for stdout in [false, true] {
+        if stdout {
+            command.arg("--stdout");
+        }
+        let output = command.output().unwrap();
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("not idempotent"));
+        assert!(output.stdout.is_empty());
+        assert_eq!(fs::read_to_string(&path).unwrap(), input);
+    }
+}

@@ -3,7 +3,7 @@
 use clap::Parser;
 use markdown_fmt::{FormatBuilder, rewrite_markdown_with_builder};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
 #[derive(Parser)]
@@ -18,7 +18,7 @@ struct Cli {
     /// echo the input to stderr before formatting.
     #[arg(long, default_value_t = false)]
     echo: bool,
-    /// run the formatter on the output to check if it's idempotent.
+    /// Fail before writing output if formatting a second time changes it.
     #[arg(long, default_value_t = false)]
     idempotent: bool,
     /// The max width to use when reformatting paragraphs.
@@ -27,15 +27,6 @@ struct Cli {
     /// Should text reflow when max width is also configured.
     #[arg(short, long)]
     reflow_text: bool,
-}
-
-fn output_result(input: &Path, result: &str, stdout: bool) -> Result<(), anyhow::Error> {
-    if stdout {
-        print!("{result}");
-        Ok(())
-    } else {
-        Ok(std::fs::write(input, result)?)
-    }
 }
 
 fn main() -> Result<(), anyhow::Error> {
@@ -55,11 +46,20 @@ fn main() -> Result<(), anyhow::Error> {
         .max_width(cli.max_width)
         .reflow_text(cli.reflow_text);
     let result = rewrite_markdown_with_builder(&input, builder.clone())?;
-    output_result(&cli.input, &result, cli.stdout)?;
 
     if cli.idempotent {
-        let idmpotent_result = rewrite_markdown_with_builder(&result, builder)?;
-        eprintln!("{idmpotent_result}");
+        let second_pass = rewrite_markdown_with_builder(&result, builder)?;
+        anyhow::ensure!(
+            result == second_pass,
+            "Formatting {} is not idempotent",
+            cli.input.display()
+        );
+    }
+
+    if cli.stdout {
+        print!("{result}");
+    } else {
+        fs::write(&cli.input, result)?;
     }
 
     Ok(())
