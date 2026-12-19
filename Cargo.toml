@@ -18,6 +18,10 @@ rust-version = "1.80.0"
 name = "markdown-fmt"
 required-features = ["build-binary"]
 
+[[test]]
+name = "cli"
+required-features = ["build-binary"]
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"
