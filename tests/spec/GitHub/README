@@ -11,3 +11,7 @@ Local Modifications:
 This directory contains the gfm_spec_v0_29_0_gfm_13.json file, which is derived from cmark-gfm/test/spec.txt
 by running `python ./tests/spec_tests.py -d -s cmark-gfm/test/spec.txt`. The generated JSON was further modifed to
 produce test cases for this project.
+
+History:
+- 2024-02-18: Imported GitHub Flavored Markdown examples from cmark-gfm 0.29.0.gfm.13.
+- 2024-04-28: Added examples skipped by the upstream test generator.
