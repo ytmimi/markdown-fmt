@@ -1,6 +1,6 @@
 URL: https://github.com/commonmark/commonmark-spec.git
-Version: 0.30
-Commit: 6af106130d168e923d6008316a6a5681ca5e326d
+Version: 0.31.2
+Commit: 9103e341a973013013bb1a80e13567007c5cef6f
 License: Creative Commons CC-BY-SA 4.0
 License File: LICENSE
 
@@ -8,9 +8,15 @@ Description:
 Tests for the CommonMark spec.
 
 Local Modifications:
-This directory only contains the commonmark_v0_30_spec.json file, which is derived from commonmark-spec/spec.txt
-by running `python ./tests/spec_tests.py -d -s commonmark-spec/spec.txt`. The generated JSON was further modifed to
+This directory contains the commonmark_v0_30_spec.json and commonmark_v0_31_2_spec.json files, which are derived
+from their respective versions of commonmark-spec/spec.txt. To generate the JSON for each version, run
+`python ./tests/spec_tests.py -d -s commonmark-spec/spec.txt`. The generated JSON was further modified to
 produce test cases for this project.
 
+The commonmark_v0_30_spec.json file retains the 17 examples that differ from CommonMark 0.31.2 to preserve
+regression coverage for HTTP URLs and HTML comments.
+
 History:
-- 2024-02-18: Imported CommonMark 0.30 examples.
+- 2024-02-18: Imported CommonMark 0.30 examples (commit 6af106130d168e923d6008316a6a5681ca5e326d).
+- 2026-12-24: Imported CommonMark 0.31.2 examples (commit 9103e341a973013013bb1a80e13567007c5cef6f)
+  and kept the 17 distinct 0.30 examples as regression tests.

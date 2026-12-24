@@ -13,7 +13,7 @@ fn generate_tests_markdown_tests() -> std::io::Result<()> {
 const PULLDOWN_CMARK_PREFIX: &str = "pulldown_cmark_";
 
 #[cfg(feature = "gen-tests")]
-const COMMONMARK_SPEC_URL: &str = "https://spec.commonmark.org/0.30/";
+const COMMONMARK_SPEC_URL: &str = "https://spec.commonmark.org/";
 
 #[cfg(feature = "gen-tests")]
 const GITHUB_FLAVORED_MARKDOWN_SPEC_URL: &str = "https://github.github.com/gfm/";
@@ -27,8 +27,8 @@ const PULLDOWN_CMARK_SPEC_URL: &str =
 #[derive(Debug, Clone, Copy)]
 enum UrlKind {
     /// Link to an example from the commonmark spec as
-    /// https://spec.commonmark.org/0.30/
-    CommonMarkSpec,
+    /// https://spec.commonmark.org/
+    CommonMarkSpec { version: &'static str },
     /// Link to an example from the GitHub flavored commonmark spec as
     /// https://github.github.com/gfm/
     GitHubFlavoredMarkdownSpec,
@@ -48,7 +48,12 @@ fn generate_tests_markdown_tests() -> std::io::Result<()> {
         (
             "",
             "./tests/spec/CommonMark/commonmark_v0_30_spec.json",
-            UrlKind::CommonMarkSpec,
+            UrlKind::CommonMarkSpec { version: "0.30" },
+        ),
+        (
+            "",
+            "./tests/spec/CommonMark/commonmark_v0_31_2_spec.json",
+            UrlKind::CommonMarkSpec { version: "0.31.2" },
         ),
         (
             "gfm_",
@@ -153,8 +158,8 @@ fn write_test_case<W: std::io::Write>(
     url: UrlKind,
 ) -> std::io::Result<()> {
     let url = match url {
-        UrlKind::CommonMarkSpec => {
-            format!("{COMMONMARK_SPEC_URL}#example-{}", test_case.id)
+        UrlKind::CommonMarkSpec { version } => {
+            format!("{COMMONMARK_SPEC_URL}{version}/#example-{}", test_case.id)
         }
         UrlKind::GitHubFlavoredMarkdownSpec => {
             format!(
