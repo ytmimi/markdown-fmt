@@ -11,3 +11,6 @@ Local Modifications:
 This directory only contains the commonmark_v0_30_spec.json file, which is derived from commonmark-spec/spec.txt
 by running `python ./tests/spec_tests.py -d -s commonmark-spec/spec.txt`. The generated JSON was further modifed to
 produce test cases for this project.
+
+History:
+- 2024-02-18: Imported CommonMark 0.30 examples.
